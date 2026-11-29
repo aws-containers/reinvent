@@ -1,0 +1,13 @@
+name                             = "riv26-con411"
+enable_aws_dranet                = true
+enable_nvidia_device_plugin      = false
+enable_nvidia_dra_driver         = true
+enable_nvidia_gpu_operator       = true
+enable_leader_worker_set         = true
+enable_mpi_operator              = true
+enable_s3_models_storage         = true
+s3_models_inference_sa_namespace = "inference"
+s3_models_sync_sa_namespace      = "inference"
+ami_family                       = "al2023"
+eks_cluster_version              = "1.37"
+# region                           = "us-west-2"

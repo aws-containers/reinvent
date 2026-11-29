@@ -1,0 +1,3768 @@
+
+> kubectl get resourceslices
+NAME                                                              NODE                             DRIVER                      POOL                             AGE
+00000-compute-domain.nvidia.com-ip-100-65-32-77.ec2.intern5p4nm   ip-100-65-32-77.ec2.internal     compute-domain.nvidia.com   ip-100-65-32-77.ec2.internal     46m
+00000-gpu.nvidia.com-ip-100-65-32-77.ec2.internal-4pb7d           ip-100-65-32-77.ec2.internal     gpu.nvidia.com              ip-100-65-32-77.ec2.internal     46m
+ip-100-65-32-77.ec2.internal-dra.net-kzv2f                        ip-100-65-32-77.ec2.internal     dra.net                     ip-100-65-32-77.ec2.internal     46m
+
+> kubectl get resourceslices 00000-gpu.nvidia.com-ip-100-65-32-77.ec2.internal-4pb7d -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-19T14:18:50Z"
+  generateName: 00000-gpu.nvidia.com-ip-100-65-32-77.ec2.internal-
+  generation: 2
+  name: 00000-gpu.nvidia.com-ip-100-65-32-77.ec2.internal-4pb7d
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-65-32-77.ec2.internal
+    uid: 8490a311-3538-4dde-9555-22a917c61145
+  resourceVersion: "52214"
+  uid: 6e1b7006-6f1e-48e1-9bdb-20f121660ecd
+spec:
+  devices:
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:64:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+      type:
+        string: gpu
+      uuid:
+        string: GPU-f1f0ba3d-43bd-0426-b7d0-f79ce5b4ea04
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-1
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:75:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+      type:
+        string: gpu
+      uuid:
+        string: GPU-6a8eb564-f487-9c2f-b998-168a805c9163
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-2
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:86:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+      type:
+        string: gpu
+      uuid:
+        string: GPU-ffa80b0b-147c-0969-5e29-fe9d8b17ac62
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-3
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 1
+      resource.kubernetes.io/pciBusID:
+        string: 0000:97:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+      type:
+        string: gpu
+      uuid:
+        string: GPU-2e774411-bc8f-4b5c-b0ab-ff4f60ef8a21
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-4
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 1
+      resource.kubernetes.io/pciBusID:
+        string: 0000:a8:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+      type:
+        string: gpu
+      uuid:
+        string: GPU-cbc7bcdb-be57-430e-4310-976da8af4b71
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-5
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 1
+      resource.kubernetes.io/pciBusID:
+        string: 0000:b9:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+      type:
+        string: gpu
+      uuid:
+        string: GPU-68237523-8edc-5795-d01e-989142d8b21e
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-6
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 1
+      resource.kubernetes.io/pciBusID:
+        string: 0000:ca:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+      type:
+        string: gpu
+      uuid:
+        string: GPU-4efdfe04-95b4-fd14-64b5-fd8bbaea1d66
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-7
+  - attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: gpu
+      uuid:
+        string: GPU-40739401-d8c9-5d96-6497-dda86f34cffb
+    capacity:
+      memory:
+        value: 81559Mi
+    name: gpu-0
+  driver: gpu.nvidia.com
+  nodeName: ip-100-65-32-77.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-65-32-77.ec2.internal
+    resourceSliceCount: 1
+
+> kubectl get resourceslice ip-100-65-32-77.ec2.internal-dra.net-kzv2f -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-19T14:18:32Z"
+  generateName: ip-100-65-32-77.ec2.internal-dra.net-
+  generation: 1
+  name: ip-100-65-32-77.ec2.internal-dra.net-kzv2f
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-65-32-77.ec2.internal
+    uid: 8490a311-3538-4dde-9555-22a917c61145
+  resourceVersion: "36926"
+  uid: 7d813166-60e6-4f83-a56e-015c29af9843
+spec:
+  devices:
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:4f:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap79s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-4f-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: "0000:50:00.0"
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap80s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-50-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: "0000:51:00.0"
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap81s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-51-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: "0000:52:00.0"
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap82s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-52-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:60:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap96s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-60-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:61:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap97s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-61-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:62:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap98s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-62-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:63:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap99s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-63-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:71:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap113s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-71-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:72:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap114s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-72-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:73:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap115s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-73-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:74:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap116s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-74-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:82:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap130s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-82-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:83:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap131s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-83-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:84:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap132s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-84-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:85:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap133s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-85-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:93:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap147s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-93-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:94:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap148s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-94-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:95:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap149s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-95-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:96:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap150s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-96-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a4:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap164s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a4-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a5:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap165s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a5-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a6:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap166s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a6-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a7:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap167s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a7-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b5:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap181s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b5-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b6:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap182s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b6-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b7:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap183s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b7-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b8:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap184s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b8-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c6:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap198s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c6-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c7:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap199s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c7-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c8:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap200s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c8-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c9:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap201s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c9-00-0
+  driver: dra.net
+  nodeName: ip-100-65-32-77.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-65-32-77.ec2.internal
+    resourceSliceCount: 1
+
+
+> kubectl get resourceslice
+NAME                                                              NODE                            DRIVER                      POOL                            AGE
+00000-compute-domain.nvidia.com-ip-100-64-44-143.ec2.interljxh2   ip-100-64-44-143.ec2.internal   compute-domain.nvidia.com   ip-100-64-44-143.ec2.internal   31m
+00000-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-hwxk4          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00001-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-z4fdn          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00002-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-js67k          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00003-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-xv9hg          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00004-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-2txwx          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00005-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-479fw          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00006-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-gdfpt          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00007-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-wvdwm          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+00008-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-7sqw8          ip-100-64-44-143.ec2.internal   gpu.nvidia.com              ip-100-64-44-143.ec2.internal   31m
+ip-100-64-44-143.ec2.internal-dra.net-v2l4l                       ip-100-64-44-143.ec2.internal   dra.net                     ip-100-64-44-143.ec2.internal   31m
+
+> kubectl get resourceslice 00000-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-hwxk4 -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-19T13:10:51Z"
+  generateName: 00000-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-
+  generation: 1
+  name: 00000-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-hwxk4
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-64-44-143.ec2.internal
+    uid: d42c9f6a-3ad0-4a11-87fd-959b3680e5e0
+  resourceVersion: "9472"
+  uid: 40e4d7a8-8d9e-4b71-b85b-bcc2b6821d89
+spec:
+  driver: gpu.nvidia.com
+  nodeName: ip-100-64-44-143.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-64-44-143.ec2.internal
+    resourceSliceCount: 9
+  sharedCounters:
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-0-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-1-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-2-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-3-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-4-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-5-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-6-counter-set
+  - counters:
+      copy-engines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpeg-engines:
+        value: "7"
+      memory:
+        value: 81152Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      memory-slice-6:
+        value: "1"
+      memory-slice-7:
+        value: "1"
+      multiprocessors:
+        value: "132"
+      ofa-engines:
+        value: "1"
+    name: gpu-7-counter-set
+
+> kubectl get resourceslice 00001-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-z4fdn -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-19T13:10:51Z"
+  generateName: 00001-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-
+  generation: 1
+  name: 00001-gpu.nvidia.com-ip-100-64-44-143.ec2.internal-z4fdn
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-64-44-143.ec2.internal
+    uid: d42c9f6a-3ad0-4a11-87fd-959b3680e5e0
+  resourceVersion: "9474"
+  uid: 8becba10-adb9-4697-9882-c8cec52cd8f3
+spec:
+  devices:
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: gpu
+      uuid:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+    capacity:
+      copyEngines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "7"
+      memory:
+        requestPolicy:
+          default: 81152Mi
+          validRange:
+            max: 81152Mi
+            min: 1Mi
+            step: 1Mi
+        value: 81152Mi
+      multiprocessors:
+        value: "132"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "8"
+        decoders:
+          value: "7"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "7"
+        memory:
+          value: 81152Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        memory-slice-6:
+          value: "1"
+        memory-slice-7:
+          value: "1"
+        multiprocessors:
+          value: "132"
+        ofa-engines:
+          value: "1"
+    name: gpu-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-0:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-1:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-1
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-2:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-2
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-3:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-3
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-4:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-4
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-5
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-6:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g10gb-19-6
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-0:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-1:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-1
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-2:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-2
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-3:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-3
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-4:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-4
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-5
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.10gb+me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 9984Mi
+          validRange:
+            max: 9984Mi
+            min: 1Mi
+            step: 1Mi
+        value: 9984Mi
+      multiprocessors:
+        value: "16"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 9984Mi
+        memory-slice-6:
+          value: "1"
+        multiprocessors:
+          value: "16"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g10gb-me-20-6
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "26"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 20096Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        multiprocessors:
+          value: "26"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g20gb-15-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "26"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 20096Mi
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        multiprocessors:
+          value: "26"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g20gb-15-2
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "26"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 20096Mi
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "26"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g20gb-15-4
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 1g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "26"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 20096Mi
+        memory-slice-6:
+          value: "1"
+        memory-slice-7:
+          value: "1"
+        multiprocessors:
+          value: "26"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g20gb-15-6
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 2g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "2"
+      decoders:
+        value: "2"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "32"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "2"
+        decoders:
+          value: "2"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 20096Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        multiprocessors:
+          value: "32"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-2g20gb-14-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 2g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "2"
+      decoders:
+        value: "2"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "32"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "2"
+        decoders:
+          value: "2"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 20096Mi
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        multiprocessors:
+          value: "32"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-2g20gb-14-2
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 2g.20gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "2"
+      decoders:
+        value: "2"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 20096Mi
+          validRange:
+            max: 20096Mi
+            min: 1Mi
+            step: 1Mi
+        value: 20096Mi
+      multiprocessors:
+        value: "32"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "2"
+        decoders:
+          value: "2"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 20096Mi
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "32"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-2g20gb-14-4
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 3g.40gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "3"
+      decoders:
+        value: "3"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "3"
+      memory:
+        requestPolicy:
+          default: 40448Mi
+          validRange:
+            max: 40448Mi
+            min: 1Mi
+            step: 1Mi
+        value: 40448Mi
+      multiprocessors:
+        value: "60"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "3"
+        decoders:
+          value: "3"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "3"
+        memory:
+          value: 40448Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        multiprocessors:
+          value: "60"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-3g40gb-9-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 3g.40gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "3"
+      decoders:
+        value: "3"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "3"
+      memory:
+        requestPolicy:
+          default: 40448Mi
+          validRange:
+            max: 40448Mi
+            min: 1Mi
+            step: 1Mi
+        value: 40448Mi
+      multiprocessors:
+        value: "60"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "3"
+        decoders:
+          value: "3"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "3"
+        memory:
+          value: 40448Mi
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        memory-slice-6:
+          value: "1"
+        memory-slice-7:
+          value: "1"
+        multiprocessors:
+          value: "60"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-3g40gb-9-4
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 4g.40gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "4"
+      decoders:
+        value: "4"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "4"
+      memory:
+        requestPolicy:
+          default: 40448Mi
+          validRange:
+            max: 40448Mi
+            min: 1Mi
+            step: 1Mi
+        value: 40448Mi
+      multiprocessors:
+        value: "64"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "4"
+        decoders:
+          value: "4"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "4"
+        memory:
+          value: 40448Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        multiprocessors:
+          value: "64"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-4g40gb-5-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Hopper
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 9.0.0
+      cudaDriverVersion:
+        version: 13.0.0
+      driverVersion:
+        version: 580.178.4
+      parentUUID:
+        string: GPU-e4bc11d8-d21c-b84e-2f93-0f8102233f67
+      productName:
+        string: NVIDIA H100 80GB HBM3
+      profile:
+        string: 7g.80gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: "0000:53:00.0"
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "8"
+      decoders:
+        value: "7"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "7"
+      memory:
+        requestPolicy:
+          default: 81152Mi
+          validRange:
+            max: 81152Mi
+            min: 1Mi
+            step: 1Mi
+        value: 81152Mi
+      multiprocessors:
+        value: "132"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "8"
+        decoders:
+          value: "7"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "7"
+        memory:
+          value: 81152Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        memory-slice-6:
+          value: "1"
+        memory-slice-7:
+          value: "1"
+        multiprocessors:
+          value: "132"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-7g80gb-0-0
+  driver: gpu.nvidia.com
+  nodeName: ip-100-64-44-143.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-64-44-143.ec2.internal
+    resourceSliceCount: 9
+
+> kubectl get resourceslice ip-100-64-44-143.ec2.internal-dra.net-v2l4l -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-19T13:10:32Z"
+  generateName: ip-100-64-44-143.ec2.internal-dra.net-
+  generation: 1
+  name: ip-100-64-44-143.ec2.internal-dra.net-v2l4l
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-64-44-143.ec2.internal
+    uid: d42c9f6a-3ad0-4a11-87fd-959b3680e5e0
+  resourceVersion: "9221"
+  uid: a079b5bd-1e1e-4aa8-8d33-f9656817f22a
+spec:
+  devices:
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:4f:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap79s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-4f-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: "0000:50:00.0"
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap80s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-50-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: "0000:51:00.0"
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap81s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-51-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: "0000:52:00.0"
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap82s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:44
+    name: pci-0000-52-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:60:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap96s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-60-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:61:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap97s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-61-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:62:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap98s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-62-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:63:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap99s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:55
+    name: pci-0000-63-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:71:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap113s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-71-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:72:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap114s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-72-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:73:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap115s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-73-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:74:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap116s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:66
+    name: pci-0000-74-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:82:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap130s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-82-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:83:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap131s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-83-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:84:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap132s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-84-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 0
+      dra.net/pciAddress:
+        string: 0000:85:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap133s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:77
+    name: pci-0000-85-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:93:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap147s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-93-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:94:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap148s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-94-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:95:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap149s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-95-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:96:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap150s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:88
+    name: pci-0000-96-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a4:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap164s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a4-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a5:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap165s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a5-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a6:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap166s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a6-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:a7:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap167s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:99
+    name: pci-0000-a7-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b5:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap181s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b5-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b6:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap182s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b6-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b7:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap183s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b7-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:b8:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap184s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:aa
+    name: pci-0000-b8-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c6:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap198s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c6-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c7:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap199s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c7-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c8:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap200s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c8-00-0
+  - attributes:
+      dra.net/numaNode:
+        int: 1
+      dra.net/pciAddress:
+        string: 0000:c9:00.0
+      dra.net/pciDevice:
+        string: Elastic Fabric Adapter (EFA)
+      dra.net/pciSubsystem:
+        string: efa1
+      dra.net/pciVendor:
+        string: Amazon.com, Inc.
+      dra.net/rdma:
+        bool: true
+      dra.net/rdmaDevice:
+        string: rdmap201s0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:bb
+    name: pci-0000-c9-00-0
+  driver: dra.net
+  nodeName: ip-100-64-44-143.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-64-44-143.ec2.internal
+    resourceSliceCount: 1
+
+> kubectl -n inference get resourceclaims
+NAME                                                 STATE                AGE
+gpt-oss-120b-vllm-584ff77d98-tl7pv-gpu-efa-0-s5rmk   allocated,reserved   18s
+
+> kubectl -n inference get resourceclaims gpt-oss-120b-vllm-584ff77d98-tl7pv-gpu-efa-0-s5rmk -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaim
+metadata:
+  annotations:
+    resource.kubernetes.io/pod-claim-name: gpu-efa-0
+  creationTimestamp: "2026-11-19T13:50:47Z"
+  finalizers:
+  - resource.kubernetes.io/delete-protection
+  generateName: gpt-oss-120b-vllm-584ff77d98-tl7pv-gpu-efa-0-
+  name: gpt-oss-120b-vllm-584ff77d98-tl7pv-gpu-efa-0-s5rmk
+  namespace: inference
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Pod
+    name: gpt-oss-120b-vllm-584ff77d98-tl7pv
+    uid: bc6ae71b-b8c3-4db7-b1fc-58db83fc4aed
+  resourceVersion: "25453"
+  uid: 26799083-1003-4d64-8801-26dadab25d85
+spec:
+  devices:
+    constraints:
+    - matchAttribute: resource.kubernetes.io/pcieRoot
+      requests:
+      - gpu
+      - efa
+    requests:
+    - exactly:
+        allocationMode: ExactCount
+        count: 1
+        deviceClassName: gpu.nvidia.com
+        selectors:
+        - cel:
+            expression: |
+              device.attributes["gpu.nvidia.com"].architecture == "Hopper" &&
+              device.attributes["gpu.nvidia.com"].productName.contains("H100")
+      name: gpu
+    - exactly:
+        allocationMode: ExactCount
+        count: 4
+        deviceClassName: efa.networking.k8s.aws
+      name: efa
+status:
+  allocation:
+    allocationTimestamp: "2026-11-19T13:50:47Z"
+    devices:
+      results:
+      - consumedCapacity:
+          copyEngines: "8"
+          decoders: "7"
+          encoders: "0"
+          jpegEngines: "7"
+          memory: 81152Mi
+          multiprocessors: "132"
+          ofaEngines: "1"
+        device: gpu-0
+        driver: gpu.nvidia.com
+        pool: ip-100-64-44-143.ec2.internal
+        request: gpu
+        shareID: 6878f748-b127-48eb-a9b0-20aa226577e3
+      - device: pci-0000-4f-00-0
+        driver: dra.net
+        pool: ip-100-64-44-143.ec2.internal
+        request: efa
+      - device: pci-0000-50-00-0
+        driver: dra.net
+        pool: ip-100-64-44-143.ec2.internal
+        request: efa
+      - device: pci-0000-51-00-0
+        driver: dra.net
+        pool: ip-100-64-44-143.ec2.internal
+        request: efa
+      - device: pci-0000-52-00-0
+        driver: dra.net
+        pool: ip-100-64-44-143.ec2.internal
+        request: efa
+    nodeSelector:
+      nodeSelectorTerms:
+      - matchFields:
+        - key: metadata.name
+          operator: In
+          values:
+          - ip-100-64-44-143.ec2.internal
+  devices:
+  - conditions:
+    - lastTransitionTime: "2026-11-19T13:50:48Z"
+      message: ""
+      reason: RDMAOnlyDeviceReady
+      status: "True"
+      type: Ready
+    device: pci-0000-4f-00-0
+    driver: dra.net
+    pool: ip-100-64-44-143.ec2.internal
+  - conditions:
+    - lastTransitionTime: "2026-11-19T13:50:48Z"
+      message: ""
+      reason: RDMAOnlyDeviceReady
+      status: "True"
+      type: Ready
+    device: pci-0000-50-00-0
+    driver: dra.net
+    pool: ip-100-64-44-143.ec2.internal
+  - conditions:
+    - lastTransitionTime: "2026-11-19T13:50:48Z"
+      message: ""
+      reason: RDMAOnlyDeviceReady
+      status: "True"
+      type: Ready
+    device: pci-0000-51-00-0
+    driver: dra.net
+    pool: ip-100-64-44-143.ec2.internal
+  - conditions:
+    - lastTransitionTime: "2026-11-19T13:50:48Z"
+      message: ""
+      reason: RDMAOnlyDeviceReady
+      status: "True"
+      type: Ready
+    device: pci-0000-52-00-0
+    driver: dra.net
+    pool: ip-100-64-44-143.ec2.internal
+  reservedFor:
+  - name: gpt-oss-120b-vllm-584ff77d98-tl7pv
+    resource: pods
+    uid: bc6ae71b-b8c3-4db7-b1fc-58db83fc4aed

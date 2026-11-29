@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nvme-l40s
+  labels:
+    app: nvme-l40s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nvme-l40s
+  template:
+    metadata:
+      labels:
+        app: nvme-l40s
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: karpenter.k8s.aws/instance-gpu-manufacturer
+                    operator: In
+                    values: ["nvidia"]
+                  - key: karpenter.k8s.aws/instance-gpu-name
+                    operator: In
+                    values: ["l40s"]
+                  - key: karpenter.k8s.aws/instance-local-nvme
+                    operator: Gt
+                    values: ["300"]
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: app
+          image: nvidia/cuda:13.0.2-devel-amzn2023
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              nvidia-smi --query-gpu=name,memory.total --format=csv
+              df -h /scratch
+              sleep infinity
+          resources:
+            requests:
+              ephemeral-storage: 200Gi
+              nvidia.com/gpu: 1
+            limits:
+              ephemeral-storage: 250Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: scratch
+              mountPath: /scratch
+      volumes:
+        - name: scratch
+          emptyDir:
+            sizeLimit: 250Gi

@@ -1,0 +1,239 @@
+apiVersion: disaggregatedset.x-k8s.io/v1
+kind: DisaggregatedSet
+metadata:
+  name: gpt-oss-120b-vllm-disagg
+spec:
+  placementPolicy:
+    type: ExclusiveSlice
+    topology: topology.kubernetes.io/zone
+  roles:
+    - name: prefill
+      spec:
+        replicas: 1
+        leaderWorkerTemplate:
+          size: 1
+          workerTemplate:
+            metadata:
+              labels:
+                role: prefill
+              annotations:
+                karpenter.sh/do-not-disrupt: "true"
+            spec:
+              serviceAccountName: ${INFERENCE_SA}
+              affinity:
+                nodeAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    nodeSelectorTerms:
+                    - matchExpressions:
+                      - key: node.kubernetes.io/instance-type
+                        operator: In
+                        values:
+                        - p5.48xlarge
+                podAntiAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    - topologyKey: kubernetes.io/hostname
+                      labelSelector:
+                        matchLabels:
+                          disaggregatedset.x-k8s.io/name: gpt-oss-120b-vllm-disagg
+                          role: decode
+              tolerations:
+                - key: nvidia.com/gpu
+                  operator: Exists
+                  effect: NoSchedule
+              volumes:
+                - name: shm
+                  emptyDir:
+                    medium: Memory
+                    sizeLimit: 100Gi
+              resourceClaims:
+                - name: gpu-efa-0
+                  resourceClaimTemplateName: aws-h100-gpu-efa
+              containers:
+                - name: main
+                  image: ${IMAGE}
+                  env:
+                    - name: MODEL_NAME
+                      value: "openai/gpt-oss-120b"
+                    - name: MODEL_PATH
+                      value: "s3://${S3_BUCKET}"
+                    - name: HF_HUB_OFFLINE
+                      value: "1"
+                    - name: VLLM_NIXL_SIDE_CHANNEL_HOST
+                      valueFrom:
+                        fieldRef:
+                          fieldPath: status.podIP
+                    - name: VLLM_NIXL_SIDE_CHANNEL_PORT
+                      value: "5600"
+                    - name: VLLM_ENGINE_READY_TIMEOUT_S
+                      value: "3600"
+                    - name: PYTHONHASHSEED
+                      value: "0"
+                  command:
+                    - /bin/sh
+                    - -c
+                  args:
+                    - |
+                      vllm serve "${MODEL_PATH}/${MODEL_NAME}" \
+                        --served-model-name "${MODEL_NAME}" \
+                        --load-format runai_streamer \
+                        --model-loader-extra-config '{"distributed":true,"concurrency":16}' \
+                        --tensor-parallel-size 1 \
+                        --max-model-len 32768 \
+                        --gpu-memory-utilization 0.90 \
+                        --enable-auto-tool-choice \
+                        --tool-call-parser openai \
+                        --reasoning-parser openai_gptoss \
+                        --kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_producer","kv_connector_extra_config":{"backends":["LIBFABRIC"]}}' \
+                        --host 0.0.0.0 \
+                        --port 8000
+                  resources:
+                    claims:
+                      - name: gpu-efa-0
+                  volumeMounts:
+                    - mountPath: /dev/shm
+                      name: shm
+                  securityContext:
+                    capabilities:
+                      add:
+                        - IPC_LOCK
+                  ports:
+                    - name: http
+                      containerPort: 8000
+                      protocol: TCP
+                  startupProbe:
+                    httpGet:
+                      path: /health
+                      port: http
+                    initialDelaySeconds: 15
+                    periodSeconds: 10
+                    timeoutSeconds: 10
+                    failureThreshold: 540
+                  livenessProbe:
+                    httpGet:
+                      path: /health
+                      port: http
+                    periodSeconds: 10
+                    timeoutSeconds: 5
+                    failureThreshold: 3
+                  readinessProbe:
+                    httpGet:
+                      path: /health
+                      port: http
+                    periodSeconds: 5
+                    timeoutSeconds: 2
+                    failureThreshold: 3
+    - name: decode
+      spec:
+        replicas: 1
+        leaderWorkerTemplate:
+          size: 1
+          workerTemplate:
+            metadata:
+              labels:
+                role: decode
+              annotations:
+                karpenter.sh/do-not-disrupt: "true"
+            spec:
+              serviceAccountName: ${INFERENCE_SA}
+              affinity:
+                nodeAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    nodeSelectorTerms:
+                    - matchExpressions:
+                      - key: node.kubernetes.io/instance-type
+                        operator: In
+                        values:
+                        - p5.48xlarge
+                podAntiAffinity:
+                  requiredDuringSchedulingIgnoredDuringExecution:
+                    - topologyKey: kubernetes.io/hostname
+                      labelSelector:
+                        matchLabels:
+                          disaggregatedset.x-k8s.io/name: gpt-oss-120b-vllm-disagg
+                          role: prefill
+              tolerations:
+                - key: nvidia.com/gpu
+                  operator: Exists
+                  effect: NoSchedule
+              volumes:
+                - name: shm
+                  emptyDir:
+                    medium: Memory
+                    sizeLimit: 100Gi
+              resourceClaims:
+                - name: gpu-efa-0
+                  resourceClaimTemplateName: aws-h100-gpu-efa
+              containers:
+                - name: main
+                  image: ${IMAGE}
+                  env:
+                    - name: MODEL_NAME
+                      value: "openai/gpt-oss-120b"
+                    - name: MODEL_PATH
+                      value: "s3://${S3_BUCKET}"
+                    - name: HF_HUB_OFFLINE
+                      value: "1"
+                    - name: VLLM_NIXL_SIDE_CHANNEL_HOST
+                      valueFrom:
+                        fieldRef:
+                          fieldPath: status.podIP
+                    - name: VLLM_NIXL_SIDE_CHANNEL_PORT
+                      value: "5600"
+                    - name: VLLM_ENGINE_READY_TIMEOUT_S
+                      value: "3600"
+                    - name: PYTHONHASHSEED
+                      value: "0"
+                  command:
+                    - /bin/sh
+                    - -c
+                  args:
+                    - |
+                      vllm serve "${MODEL_PATH}/${MODEL_NAME}" \
+                        --served-model-name "${MODEL_NAME}" \
+                        --load-format runai_streamer \
+                        --model-loader-extra-config '{"distributed":true,"concurrency":16}' \
+                        --tensor-parallel-size 1 \
+                        --max-model-len 32768 \
+                        --gpu-memory-utilization 0.90 \
+                        --enable-auto-tool-choice \
+                        --tool-call-parser openai \
+                        --reasoning-parser openai_gptoss \
+                        --kv-transfer-config '{"kv_connector":"NixlConnector","kv_role":"kv_consumer","kv_connector_extra_config":{"backends":["LIBFABRIC"]}}' \
+                        --host 0.0.0.0 \
+                        --port 8000
+                  resources:
+                    claims:
+                      - name: gpu-efa-0
+                  volumeMounts:
+                    - mountPath: /dev/shm
+                      name: shm
+                  securityContext:
+                    capabilities:
+                      add:
+                        - IPC_LOCK
+                  ports:
+                    - name: http
+                      containerPort: 8000
+                      protocol: TCP
+                  startupProbe:
+                    httpGet:
+                      path: /health
+                      port: http
+                    initialDelaySeconds: 15
+                    periodSeconds: 10
+                    timeoutSeconds: 10
+                    failureThreshold: 540
+                  livenessProbe:
+                    httpGet:
+                      path: /health
+                      port: http
+                    periodSeconds: 10
+                    timeoutSeconds: 5
+                    failureThreshold: 3
+                  readinessProbe:
+                    httpGet:
+                      path: /health
+                      port: http
+                    periodSeconds: 5
+                    timeoutSeconds: 2
+                    failureThreshold: 3
