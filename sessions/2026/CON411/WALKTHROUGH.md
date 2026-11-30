@@ -239,6 +239,8 @@ kubectl wait node -l karpenter.sh/nodepool=gpu-p5-48xlarge-static \
 kubectl -n inference apply -f examples/dra/aws-h100-gpu-efa.yaml
 ```
 
+Deploy vLLM and follow its logs:
+
 ```bash
 export IMAGE="vllm/vllm-openai:v0.34.0"
 envsubst '${IMAGE} ${S3_BUCKET} ${INFERENCE_SA}' < examples/vllm/gpt-oss-120b.yaml | kubectl apply -n inference -f -
@@ -246,49 +248,60 @@ envsubst '${IMAGE} ${S3_BUCKET} ${INFERENCE_SA}' < examples/vllm/gpt-oss-120b.ya
 kubectl -n inference logs -l app.kubernetes.io/name=gpt-oss-120b-vllm --timestamps --prefix -f
 ```
 
+### What to expect
+
+On a fresh node the kubelet first pulls the vLLM image, which is about 10 GB. You can see the pull time in the Pod events (`kubectl -n inference describe pod -l app.kubernetes.io/name=gpt-oss-120b-vllm`):
+
 ```
-Normal  Pulled     6s    kubelet            Successfully pulled image "vllm/vllm-openai:v0.34.0" in 39.491s (39.491s including waiting). Image size: 10036574238 bytes.
+Normal  Pulled  ...  kubelet  Successfully pulled image "vllm/vllm-openai:v0.34.0" in 39.491s ...
 ```
 
-166s
+The logs then show vLLM starting with the model path in your bucket, the Run:ai Model Streamer loading the safetensors from S3, and the API server coming up. Abbreviated sample, with your Pod name and bucket in place of the placeholders:
+
 ```
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:03:53.528998638Z W1119 14:03:53.528000 438 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:03:53.529328924Z W1119 14:03:53.528000 438 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:03:53.529366394Z W1119 14:03:53.529000 438 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:04:01.081151816Z (APIServer pid=438) INFO 11-19 14:04:01 [startup.py:38]
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:04:01.081201777Z (APIServer pid=438) INFO 11-19 14:04:01 [startup.py:38]        █     █     █▄   ▄█
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:04:01.081208867Z (APIServer pid=438) INFO 11-19 14:04:01 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:04:01.081215577Z (APIServer pid=438) INFO 11-19 14:04:01 [startup.py:38]   █▄█▀ █     █     █     █  model   s3://riv26-con411-models-us-east-1-95a9aa28eed6345966f2180edd/openai/gpt-oss-120b
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:04:01.081221078Z (APIServer pid=438) INFO 11-19 14:04:01 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:04:01.081225288Z (APIServer pid=438) INFO 11-19 14:04:01 [startup.py:38]
+[pod/<POD_NAME>/vllm] ... [startup.py:38]  version 0.34.0
+[pod/<POD_NAME>/vllm] ... [startup.py:38]  model   s3://<S3_BUCKET>/openai/gpt-oss-120b
 ...
 Loading safetensors using Runai Model Streamer:   0% Completed | 0/687 [00:00<?, ?it/s]
-Loading safetensors using Runai Model Streamer:  23% Completed | 159/687 [00:02<00:06, 78.41it/s]
 Loading safetensors using Runai Model Streamer:  47% Completed | 326/687 [00:04<00:04, 80.55it/s]
-Loading safetensors using Runai Model Streamer:  71% Completed | 488/687 [00:07<00:03, 56.38it/s]
-Loading safetensors using Runai Model Streamer: 100% Completed | 687/687 [00:10<00:00, 69.06it/s]
 Loading safetensors using Runai Model Streamer: 100% Completed | 687/687 [00:10<00:00, 68.41it/s]
 ...
-[pod/gpt-oss-120b-vllm-777f97c58c-jgkw4/vllm] 2026-11-19T13:54:07.975185749Z (EngineCore pid=1035) INFO 11-19 13:54:07 [model_runner.py:441] Model loading took 61.43 GiB memory and 18.477153 seconds
+[pod/<POD_NAME>/vllm] ... [model_runner.py:441] Model loading took 61.43 GiB memory and 18.477153 seconds
 ...
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:06:39.192962871Z INFO:     Started server process [438]
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:06:39.192996121Z INFO:     Waiting for application startup.
-[pod/gpt-oss-120b-vllm-5f48cfd77-kg7gr/vllm] 2026-11-19T14:06:39.688704769Z INFO:     Application startup complete.
+[pod/<POD_NAME>/vllm] ... INFO:     Application startup complete.
 ```
+
+In our test run, the streamer loaded the 61 GiB of weights in about 10 seconds. The whole startup, from the first log line to `Application startup complete`, took 166 seconds; the rest is vLLM compiling and warming up the model. Your numbers will vary. Press `Ctrl+C` to stop following the logs.
+
+### Scale out past one node
+
+Each replica requests one H100 and 4 EFA interfaces through the `aws-h100-gpu-efa` `ResourceClaimTemplate`. A `p5.48xlarge` has 8 H100s and 32 EFA interfaces, so the static node fits 8 replicas.
+
+Scaling to 10 replicas fills the static node and leaves 2 Pods `Pending`. Karpenter then launches **one more `p5.48xlarge`** from the dynamic `gpu-p5-48xlarge` NodePool for them, and those Pods cold-start from S3 the same way. This adds a second 8-GPU instance to your bill while it runs, and it needs `p5.48xlarge` capacity in your account (for example, a second Capacity Block). Skip this step if you only have one node.
 
 ```bash
 kubectl -n inference scale deployment/gpt-oss-120b-vllm --replicas=10
 ```
 
+Check that both NodePools now have a node:
+
 ```bash
-kubectl get nodepools
-NAME                          NODECLASS                     NODES   READY   AGE
-...
-gpu-p5-48xlarge               gpu-p5-48xlarge               1       True    89m
-gpu-p5-48xlarge-static        gpu-p5-48xlarge-static        1       True    89m
-...
+kubectl get nodepools gpu-p5-48xlarge gpu-p5-48xlarge-static
 ```
 
+Expected output:
+
+```
+NAME                     NODECLASS                NODES   READY   AGE
+gpu-p5-48xlarge          gpu-p5-48xlarge          1       True    89m
+gpu-p5-48xlarge-static   gpu-p5-48xlarge-static   1       True    89m
+```
+
+Scale back to one replica when you're done. Karpenter then removes the empty dynamic node:
+
+```bash
+kubectl -n inference scale deployment/gpt-oss-120b-vllm --replicas=1
+```
 
 ## Test
 
@@ -331,7 +344,7 @@ This example splits gpt-oss-120b serving into a prefill role and a decode role. 
 
 ### Prerequisites
 
-- The `DisaggregatedSet` CRD and its controller (`disaggregatedset.x-k8s.io/v1`) must be installed in the cluster. `install.sh` does not install them. Check that the CRD exists:
+- The `DisaggregatedSet` CRD and its controller (`disaggregatedset.x-k8s.io/v1`) are installed as part of LeaderWorkerSet, which `install.sh` deploys because `blueprint.tfvars` sets `enable_leader_worker_set = true`. Check that the CRD exists:
 
   ```bash
   kubectl get crd disaggregatedsets.disaggregatedset.x-k8s.io

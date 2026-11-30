@@ -31,7 +31,6 @@ cp helm-values/*.yaml ./terraform/_LOCAL/helm-values/
 cp nodepools/*.yaml ./terraform/_LOCAL/karpenter-resources/karpenter/
 cd terraform/_LOCAL
 source ./common.sh
-exit 0
 bootstrap
 terraform_cleanup
 terraform_init
