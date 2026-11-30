@@ -19,3 +19,7 @@ Learn how to build AI agents into a multi-tenant SaaS application and operate th
 ## More from AWS Containers
 - [AWS Containers blog](https://aws.amazon.com/blogs/containers/)
 - [AWS Containers public roadmap](https://github.com/aws/containers-roadmap)
+
+## Session materials
+- Slides: _added after the event_
+- Code samples: _added by the speakers_
