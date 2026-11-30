@@ -8,9 +8,7 @@ Learn how to build AI agents into a multi-tenant SaaS application and operate th
 
 ## Get hands-on
 - [This workshop on AWS Workshop Studio](https://catalog.us-east-1.prod.workshops.aws/workshops/93a877e1-499c-4d6e-bac7-6584115cecf9)
-
-## AWS Workshops catalog
-- [AWS Workshops](https://awsworkshop.io/?trk=a12002ed-20e7-4b73-b4af-5bac900f1cec&sc_channel=el) — Hands-on workshops from AWS
+- [AWS Workshops (awsworkshop.io)](https://awsworkshop.io/?trk=a12002ed-20e7-4b73-b4af-5bac900f1cec&sc_channel=el) — hands-on workshops from AWS and AWS Partners
 
 ## Amazon ECS resources
 - [Amazon ECS product page](https://aws.amazon.com/ecs/)
