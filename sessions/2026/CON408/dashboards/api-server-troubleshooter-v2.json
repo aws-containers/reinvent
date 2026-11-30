@@ -5183,7 +5183,7 @@
       "hideTimepicker": false,
       "fiscalYearStartMonth": 0
     },
-    "title": "API Server Troubleshooter (Working Copy)",
+    "title": "API Server Troubleshooter",
     "variables": [
       {
         "kind": "DatasourceVariable",
