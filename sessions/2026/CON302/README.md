@@ -36,6 +36,7 @@ The links below follow the session's labs, so you can go deeper on the part you 
 - [Configure CNI for the Hybrid Nodes gateway](https://docs.aws.amazon.com/eks/latest/userguide/hybrid-nodes-gateway-cni.html) - use the gateway on clusters that run the Amazon VPC CNI
 
 ## Get hands-on
+- [CON302 workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/90db2e96-efe0-4de3-9a97-a58596eb6195/en-US) - a self-paced version of this session that runs in your own AWS account and creates billable resources
 - [AWS Workshops (awsworkshop.io)](https://awsworkshop.io/?trk=39e85238-1e3e-423c-8e3e-d9342679a5c1&sc_channel=el) — hands-on workshops from AWS and AWS Partners
 
 ## Amazon EKS resources
