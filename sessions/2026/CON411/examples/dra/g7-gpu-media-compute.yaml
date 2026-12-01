@@ -1,0 +1,45 @@
+# Media engines: a MIG device with all decoders, encoders and JPEG engines,
+# capped at 42 SMs so it cannot take the 84-SM 2g.32gb devices that also have them
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: g7-gpu-media
+spec:
+  spec:
+    devices:
+      requests:
+      - name: media
+        exactly:
+          deviceClassName: mig.nvidia.com
+          count: 1
+          selectors:
+          - cel:
+              expression: >-
+                device.attributes["gpu.nvidia.com"].type == "mig" &&
+                device.attributes["gpu.nvidia.com"].productName == "NVIDIA RTX PRO 4500 Blackwell Server Edition" &&
+                device.capacity["gpu.nvidia.com"].decoders.compareTo(quantity("3")) >= 0 &&
+                device.capacity["gpu.nvidia.com"].encoders.compareTo(quantity("3")) >= 0 &&
+                device.capacity["gpu.nvidia.com"].jpegEngines.compareTo(quantity("2")) >= 0 &&
+                device.capacity["gpu.nvidia.com"].multiprocessors.isLessThan(quantity("43"))
+---
+# Compute and memory only: a MIG device with no decoders, encoders or JPEG engines
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: g7-gpu-compute
+spec:
+  spec:
+    devices:
+      requests:
+      - name: compute
+        exactly:
+          deviceClassName: mig.nvidia.com
+          count: 1
+          selectors:
+          - cel:
+              expression: >-
+                device.attributes["gpu.nvidia.com"].type == "mig" &&
+                device.attributes["gpu.nvidia.com"].productName == "NVIDIA RTX PRO 4500 Blackwell Server Edition" &&
+                device.capacity["gpu.nvidia.com"].decoders.isLessThan(quantity("1")) &&
+                device.capacity["gpu.nvidia.com"].encoders.isLessThan(quantity("1")) &&
+                device.capacity["gpu.nvidia.com"].jpegEngines.isLessThan(quantity("1"))

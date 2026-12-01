@@ -1,0 +1,902 @@
+> kubectl get resourceslice
+NAME                                                              NODE                           DRIVER                      POOL                           AGE
+00000-compute-domain.nvidia.com-ip-100-65-1-156.ec2.intern59cr9   ip-100-65-1-156.ec2.internal   compute-domain.nvidia.com   ip-100-65-1-156.ec2.internal   6s
+00000-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-hfp9l           ip-100-65-1-156.ec2.internal   gpu.nvidia.com              ip-100-65-1-156.ec2.internal   6s
+00001-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-kffg2           ip-100-65-1-156.ec2.internal   gpu.nvidia.com              ip-100-65-1-156.ec2.internal   6s
+
+> kubectl get resourceslice 00000-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-hfp9l -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-26T17:44:49Z"
+  generateName: 00000-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-
+  generation: 1
+  name: 00000-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-hfp9l
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-65-1-156.ec2.internal
+    uid: 735d81a2-1fec-4e85-8fdc-93afa7eb3744
+  resourceVersion: "4261016"
+  uid: b21da92e-33e2-4195-96fb-c27ae8807a02
+spec:
+  driver: gpu.nvidia.com
+  nodeName: ip-100-65-1-156.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-65-1-156.ec2.internal
+    resourceSliceCount: 2
+  sharedCounters:
+  - counters:
+      copy-engines:
+        value: "2"
+      decoders:
+        value: "3"
+      encoders:
+        value: "3"
+      jpeg-engines:
+        value: "2"
+      memory:
+        value: 32160Mi
+      memory-slice-0:
+        value: "1"
+      memory-slice-1:
+        value: "1"
+      memory-slice-2:
+        value: "1"
+      memory-slice-3:
+        value: "1"
+      memory-slice-4:
+        value: "1"
+      memory-slice-5:
+        value: "1"
+      multiprocessors:
+        value: "84"
+      ofa-engines:
+        value: "1"
+    name: gpu-0-counter-set
+
+> kubectl get resourceslice 00001-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-kffg2 -o yaml
+apiVersion: resource.k8s.io/v1
+kind: ResourceSlice
+metadata:
+  creationTimestamp: "2026-11-26T17:44:49Z"
+  generateName: 00001-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-
+  generation: 1
+  name: 00001-gpu.nvidia.com-ip-100-65-1-156.ec2.internal-kffg2
+  ownerReferences:
+  - apiVersion: v1
+    controller: true
+    kind: Node
+    name: ip-100-65-1-156.ec2.internal
+    uid: 735d81a2-1fec-4e85-8fdc-93afa7eb3744
+  resourceVersion: "4261018"
+  uid: 7ef5dc1d-7b40-4fed-bc24-08cf7f914c22
+spec:
+  devices:
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: gpu
+      uuid:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+    capacity:
+      copyEngines:
+        value: "2"
+      decoders:
+        value: "3"
+      encoders:
+        value: "3"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 32160Mi
+          validRange:
+            max: 32160Mi
+            min: 1Mi
+            step: 1Mi
+        value: 32160Mi
+      multiprocessors:
+        value: "84"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "2"
+        decoders:
+          value: "3"
+        encoders:
+          value: "3"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 32160Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "84"
+        ofa-engines:
+          value: "1"
+    name: gpu-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "1"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "1"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 16032Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g16gb-5-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "1"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "1"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 16032Mi
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g16gb-5-3
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb+gfx
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "1"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "1"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 16032Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g16gb-gfx-35-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb+gfx
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "1"
+      encoders:
+        value: "1"
+      jpegEngines:
+        value: "1"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "1"
+        encoders:
+          value: "1"
+        jpeg-engines:
+          value: "1"
+        memory:
+          value: 16032Mi
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g16gb-gfx-35-3
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb-me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "0"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "0"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "0"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "0"
+        memory:
+          value: 16032Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g16gb-me-66-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb-me
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "0"
+      encoders:
+        value: "0"
+      jpegEngines:
+        value: "0"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "0"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "0"
+        encoders:
+          value: "0"
+        jpeg-engines:
+          value: "0"
+        memory:
+          value: 16032Mi
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "0"
+    name: gpu-0-mig-1g16gb-me-66-3
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb+me.all
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "3"
+      encoders:
+        value: "3"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "3"
+        encoders:
+          value: "3"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 16032Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g16gb-meall-64-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 1g.16gb+me.all
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "1"
+      decoders:
+        value: "3"
+      encoders:
+        value: "3"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 16032Mi
+          validRange:
+            max: 16032Mi
+            min: 1Mi
+            step: 1Mi
+        value: 16032Mi
+      multiprocessors:
+        value: "42"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "1"
+        decoders:
+          value: "3"
+        encoders:
+          value: "3"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 16032Mi
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "42"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-1g16gb-meall-64-3
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 2g.32gb
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "2"
+      decoders:
+        value: "3"
+      encoders:
+        value: "3"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 32160Mi
+          validRange:
+            max: 32160Mi
+            min: 1Mi
+            step: 1Mi
+        value: 32160Mi
+      multiprocessors:
+        value: "84"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "2"
+        decoders:
+          value: "3"
+        encoders:
+          value: "3"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 32160Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "84"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-2g32gb-0-0
+  - allowMultipleAllocations: true
+    attributes:
+      addressingMode:
+        string: HMM
+      architecture:
+        string: Blackwell
+      brand:
+        string: Nvidia
+      cudaComputeCapability:
+        version: 12.0.0
+      cudaDriverVersion:
+        version: 13.2.0
+      driverVersion:
+        version: 595.91.7
+      parentUUID:
+        string: GPU-ba2ad637-c632-3278-d09b-a6965c7a827e
+      productName:
+        string: NVIDIA RTX PRO 4500 Blackwell Server Edition
+      profile:
+        string: 2g.32gb+gfx
+      resource.kubernetes.io/numaNode:
+        int: 0
+      resource.kubernetes.io/pciBusID:
+        string: 0000:2f:00.0
+      resource.kubernetes.io/pcieRoot:
+        string: pci0000:2e
+      type:
+        string: mig
+    capacity:
+      copyEngines:
+        value: "2"
+      decoders:
+        value: "3"
+      encoders:
+        value: "3"
+      jpegEngines:
+        value: "2"
+      memory:
+        requestPolicy:
+          default: 32160Mi
+          validRange:
+            max: 32160Mi
+            min: 1Mi
+            step: 1Mi
+        value: 32160Mi
+      multiprocessors:
+        value: "84"
+      ofaEngines:
+        value: "1"
+    consumesCounters:
+    - counterSet: gpu-0-counter-set
+      counters:
+        copy-engines:
+          value: "2"
+        decoders:
+          value: "3"
+        encoders:
+          value: "3"
+        jpeg-engines:
+          value: "2"
+        memory:
+          value: 32160Mi
+        memory-slice-0:
+          value: "1"
+        memory-slice-1:
+          value: "1"
+        memory-slice-2:
+          value: "1"
+        memory-slice-3:
+          value: "1"
+        memory-slice-4:
+          value: "1"
+        memory-slice-5:
+          value: "1"
+        multiprocessors:
+          value: "84"
+        ofa-engines:
+          value: "1"
+    name: gpu-0-mig-2g32gb-gfx-32-0
+  driver: gpu.nvidia.com
+  nodeName: ip-100-65-1-156.ec2.internal
+  pool:
+    generation: 1
+    name: ip-100-65-1-156.ec2.internal
+    resourceSliceCount: 2

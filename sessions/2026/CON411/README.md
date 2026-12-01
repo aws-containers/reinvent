@@ -20,4 +20,4 @@
 
 ## Session materials
 - Slides: _added after the event_
-- Code samples: _added by the speakers_
+- Code samples: follow the [CON411 walkthrough](WALKTHROUGH.md) to deploy the EKS cluster and run the vLLM, NCCL and DRA examples from this folder

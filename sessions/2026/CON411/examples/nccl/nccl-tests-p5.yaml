@@ -1,0 +1,156 @@
+# NCCL all_reduce_perf across p5.48xlarge nodes, with GPUs and EFAs allocated through DRA.
+#
+# Each worker Pod claims the `aws-h100-gpu-efa` ResourceClaimTemplate
+# (examples/dra/aws-h100-gpu-efa.yaml) eight times. Every claim yields one H100
+# plus the 4 EFA interfaces behind the same PCIe root, so a worker gets the full
+# node: 8 GPUs and 32 EFAs, each GPU paired with its local EFAs for GPUDirect RDMA.
+#
+# Apply the ResourceClaimTemplate into the same namespace as this MPIJob first.
+# Scale `Worker.replicas` and `-np` together: -np = replicas * 8.
+apiVersion: kubeflow.org/v2beta1
+kind: MPIJob
+metadata:
+  name: nccl-tests-p5
+spec:
+  slotsPerWorker: 8
+  launcherCreationPolicy: WaitForWorkersReady
+  runPolicy:
+    cleanPodPolicy: Running
+    backoffLimit: 5
+  mpiReplicaSpecs:
+    Launcher:
+      replicas: 1
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: launcher
+              image: public.ecr.aws/hpc-cloud/nccl-tests:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - /opt/amazon/openmpi/bin/mpirun
+                - --allow-run-as-root
+                - --tag-output
+                - -np
+                - "16"
+                - -N
+                - "8"
+                - --bind-to
+                - none
+                - -x
+                - PATH
+                - -x
+                - LD_LIBRARY_PATH
+                - -x
+                - NCCL_DEBUG=INFO
+                - -x
+                - NCCL_DEBUG_SUBSYS=INIT,NET
+                - /opt/nccl-tests/build/all_reduce_perf
+                - -b
+                - "8"
+                - -e
+                - "16G"
+                - -f
+                - "2"
+                - -g
+                - "1"
+                - -c
+                - "1"
+                - -n
+                - "100"
+              resources:
+                requests:
+                  cpu: "1"
+                  memory: 1Gi
+    Worker:
+      replicas: 2
+      template:
+        spec:
+          affinity:
+            # All workers in one AZ, so EFA traffic stays within a single zone.
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: topology.kubernetes.io/zone
+                  labelSelector:
+                    matchLabels:
+                      training.kubeflow.org/job-name: nccl-tests-p5
+                      training.kubeflow.org/job-role: worker
+            # At most one worker per instance.
+            podAntiAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - topologyKey: kubernetes.io/hostname
+                  labelSelector:
+                    matchLabels:
+                      training.kubeflow.org/job-name: nccl-tests-p5
+                      training.kubeflow.org/job-role: worker
+          tolerations:
+            - key: nvidia.com/gpu
+              operator: Exists
+              effect: NoSchedule
+          resourceClaims:
+            - name: gpu-efa-0
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-1
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-2
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-3
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-4
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-5
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-6
+              resourceClaimTemplateName: aws-h100-gpu-efa
+            - name: gpu-efa-7
+              resourceClaimTemplateName: aws-h100-gpu-efa
+          containers:
+            - name: worker
+              image: public.ecr.aws/hpc-cloud/nccl-tests:latest
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  # Print the GPU <-> EFA topology of the devices DRA allocated to this worker.
+                  # Shows up in the worker logs; failures never block the job.
+                  echo "===== efa_gpu_topology.py --smi-topo ($(hostname)) ====="
+                  python3 /opt/topology/efa_gpu_topology.py --smi-topo || true
+                  echo "===== efa_gpu_topology.py --detailed ($(hostname)) ====="
+                  python3 /opt/topology/efa_gpu_topology.py --detailed || true
+                  mkdir -p /run/sshd && exec /usr/sbin/sshd -De
+              # Ready only once sshd accepts connections; gates launcher creation (WaitForWorkersReady).
+              readinessProbe:
+                tcpSocket:
+                  port: 22
+                initialDelaySeconds: 2
+                periodSeconds: 2
+              resources:
+                requests:
+                  cpu: "32"
+                  memory: 64Gi
+                claims:
+                  - name: gpu-efa-0
+                  - name: gpu-efa-1
+                  - name: gpu-efa-2
+                  - name: gpu-efa-3
+                  - name: gpu-efa-4
+                  - name: gpu-efa-5
+                  - name: gpu-efa-6
+                  - name: gpu-efa-7
+              volumeMounts:
+                - name: dshm
+                  mountPath: /dev/shm
+                - name: efa-gpu-topology
+                  mountPath: /opt/topology
+                  readOnly: true
+          volumes:
+            - name: dshm
+              emptyDir:
+                medium: Memory
+                sizeLimit: 64Gi
+            # kubectl -n inference create configmap efa-gpu-topology --from-file=examples/dra/efa_gpu_topology.py
+            - name: efa-gpu-topology
+              configMap:
+                name: efa-gpu-topology
+                defaultMode: 0555

@@ -1,0 +1,68 @@
+# Example: GPU workload with local NVMe scratch space (device plugin approach).
+#
+# Runs one pod on an NVIDIA L40S node that Karpenter provisions, picking only
+# instance types with more than 300 GB of local NVMe storage. The GPU is
+# requested through the NVIDIA device plugin (nvidia.com/gpu: 1). The NVMe disk
+# reaches the pod as ephemeral storage, through an emptyDir mounted at /scratch.
+#
+# On startup the container prints the GPU name and memory (nvidia-smi) and the
+# size of /scratch (df -h), then sleeps so you can exec in and look around.
+#
+# This file is for demonstration only and is not meant for use in this walkthrough.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nvme-l40s
+  labels:
+    app: nvme-l40s
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nvme-l40s
+  template:
+    metadata:
+      labels:
+        app: nvme-l40s
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: karpenter.k8s.aws/instance-gpu-manufacturer
+                    operator: In
+                    values: ["nvidia"]
+                  - key: karpenter.k8s.aws/instance-gpu-name
+                    operator: In
+                    values: ["l40s"]
+                  - key: karpenter.k8s.aws/instance-local-nvme
+                    operator: Gt
+                    values: ["300"]
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: app
+          image: nvidia/cuda:13.0.2-devel-amzn2023
+          command: ["/bin/bash", "-c"]
+          args:
+            - |
+              nvidia-smi --query-gpu=name,memory.total --format=csv
+              df -h /scratch
+              sleep infinity
+          resources:
+            requests:
+              ephemeral-storage: 200Gi
+              nvidia.com/gpu: 1
+            limits:
+              ephemeral-storage: 250Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: scratch
+              mountPath: /scratch
+      volumes:
+        - name: scratch
+          emptyDir:
+            sizeLimit: 250Gi

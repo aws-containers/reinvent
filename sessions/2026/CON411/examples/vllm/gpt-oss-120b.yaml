@@ -1,0 +1,116 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpt-oss-120b-vllm
+  labels:
+    app.kubernetes.io/name: gpt-oss-120b-vllm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gpt-oss-120b-vllm
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: gpt-oss-120b-vllm
+    spec:
+      serviceAccountName: ${INFERENCE_SA}
+      terminationGracePeriodSeconds: 60
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: node.kubernetes.io/instance-type
+                    operator: In
+                    values:
+                      - p5.48xlarge
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      resourceClaims:
+        - name: gpu-efa-0
+          resourceClaimTemplateName: aws-h100-gpu-efa
+      containers:
+        - name: vllm
+          image: ${IMAGE}
+          command:
+            - /bin/sh
+            - -c
+          args:
+            - |
+              vllm serve "${MODEL_URI}" \
+                --served-model-name "${MODEL_NAME}" \
+                --load-format runai_streamer \
+                --model-loader-extra-config '{"distributed":true,"concurrency":16}' \
+                --tensor-parallel-size 1 \
+                --max-model-len 32768 \
+                --gpu-memory-utilization 0.90 \
+                --enable-auto-tool-choice \
+                --tool-call-parser openai \
+                --reasoning-parser openai_gptoss \
+                --host 0.0.0.0 \
+                --port 8000
+          env:
+            - name: MODEL_NAME
+              value: "openai/gpt-oss-120b"
+            - name: MODEL_URI
+              value: "s3://${S3_BUCKET}/openai/gpt-oss-120b"
+            - name: HF_HUB_OFFLINE
+              value: "1"
+            - name: VLLM_ENGINE_READY_TIMEOUT_S
+              value: "1800"
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            claims:
+              - name: gpu-efa-0
+          volumeMounts:
+            - name: dshm
+              mountPath: /dev/shm
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 180
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 30
+            timeoutSeconds: 10
+            failureThreshold: 5
+      volumes:
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gpt-oss-120b-vllm
+  labels:
+    app.kubernetes.io/name: gpt-oss-120b-vllm
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: gpt-oss-120b-vllm
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
