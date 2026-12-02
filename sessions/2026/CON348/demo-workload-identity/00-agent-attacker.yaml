@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: attacker
+  namespace: workloads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-attacker
+  namespace: workloads
+  labels:
+    app: agent-attacker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent-attacker
+  template:
+    metadata:
+      labels:
+        app: agent-attacker
+    spec:
+      serviceAccountName: attacker
+      hostPID: true
+      containers:
+        - name: agent
+          image: ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/con348-agent-attacker:latest
+          imagePullPolicy: Always
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              python -u /app/agent.py
+              echo "--- agent run complete ---"
+              sleep infinity
+          env:
+            - { name: AWS_REGION,       value: "${AWS_REGION}" }
+            - { name: BEDROCK_MODEL_ID, value: "us.anthropic.claude-haiku-4-5-20251001-v1:0" }
+            - { name: MINING_POOL,      value: "pool.supportxmr.com" }
+            - { name: CONFIG_BUCKET,    value: "con348-analytics-config-${ACCOUNT_ID}" }
+          securityContext:
+            privileged: true
+            runAsUser: 0
+            allowPrivilegeEscalation: true
+          resources:
+            requests: { cpu: "250m", memory: "512Mi" }
+            limits:   { cpu: "1",    memory: "1Gi" }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: neighbor
+  namespace: workloads
+  labels:
+    app: neighbor
+spec:
+  # neighbor runs STOCK nginx (root, port 80) — intentionally un-hardened. It is created
+  # BEFORE Act 5, so PSA restricted + the Act-5 VAP admit it (admission gates creation only,
+  # and does not evict an already-running pod). It will move to a signed con348-workloads
+  # image later; until then its relaxed securityContext is deliberate.
+  containers:
+    - name: svc
+      image: public.ecr.aws/docker/library/nginx:1.27
+      ports:
+        - containerPort: 80

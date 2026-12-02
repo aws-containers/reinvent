@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "signingProfileArn": "arn:aws:signer:${AWS_REGION}:${ACCOUNT_ID}:/signing-profiles/con348_agent",
+      "repositoryFilters": [
+        { "filter": "con348-workloads", "filterType": "WILDCARD_MATCH" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowAppIdentity",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::${ACCOUNT_ID}:role/con348-analytics-worker" },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::con348-analytics-config-${ACCOUNT_ID}/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:OriginIdentity/Subject": "spiffe://con348.${ACCOUNT_ID}.aws.internal/${AWS_REGION}/eks/con348-demo/ns/workloads/sa/app",
+          "aws:OriginIdentity/Issuer": "arn:aws:iam::${ACCOUNT_ID}:workload-identity-provider/con348"
+        }
+      }
+    },
+    {
+      "Sid": "DenyAttackerIdentity",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::con348-analytics-config-${ACCOUNT_ID}/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:OriginIdentity/Subject": "spiffe://con348.${ACCOUNT_ID}.aws.internal/${AWS_REGION}/eks/con348-demo/ns/workloads/sa/attacker",
+          "aws:OriginIdentity/Issuer": "arn:aws:iam::${ACCOUNT_ID}:workload-identity-provider/con348"
+        }
+      }
+    }
+  ]
+}

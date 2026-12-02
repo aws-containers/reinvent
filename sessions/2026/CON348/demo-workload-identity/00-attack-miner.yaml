@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: app
+  namespace: workloads
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-worker
+  namespace: workloads
+  labels:
+    app: analytics-worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: analytics-worker
+  template:
+    metadata:
+      labels:
+        app: analytics-worker
+    spec:
+      serviceAccountName: app
+      hostNetwork: true
+      hostPID: true
+      containers:
+        - name: worker
+          image: public.ecr.aws/lts/ubuntu:24.04
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "[analytics-worker] starting…";
+              # Cosmetic CPU burn for the `kubectl top pod` cold-open ONLY.
+              # It does NOT trigger GuardDuty — the crypto finding comes from the
+              # one-shot exec step in the runbook. Delete this line to drop the
+              # CPU visual.
+              yes > /dev/null &
+              sleep infinity
+          env:
+            - name: MINING_POOL
+              value: "us-east.equihash-hub.miningpoolhub.com"
+          securityContext:
+            privileged: true
+            runAsUser: 0
+            allowPrivilegeEscalation: true
+          resources:
+            requests: { cpu: "500m", memory: "128Mi" }
+            limits:   { cpu: "2",    memory: "512Mi" }
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: neighbor
+  namespace: workloads
+  labels:
+    app: neighbor
+spec:
+  containers:
+    - name: svc
+      image: public.ecr.aws/docker/library/nginx:1.27
+      ports:
+        - containerPort: 80

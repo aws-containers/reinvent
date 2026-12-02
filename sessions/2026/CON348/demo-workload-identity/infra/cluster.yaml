@@ -1,0 +1,14 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: con348-demo
+  region: ${AWS_REGION}
+  version: "1.37"
+  tags:
+    project: con348-reinvent-2026
+    environment: demo
+vpc:
+  nat:
+    gateway: Single
+autoModeConfig:
+  enabled: true

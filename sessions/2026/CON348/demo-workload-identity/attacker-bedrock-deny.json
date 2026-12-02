@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyBedrockForAttackerIdentity",
+      "Effect": "Deny",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream",
+        "bedrock:Converse",
+        "bedrock:ConverseStream"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:OriginIdentity/Subject": "spiffe://con348.${ACCOUNT_ID}.aws.internal/${AWS_REGION}/eks/con348-demo/ns/workloads/sa/attacker",
+          "aws:OriginIdentity/Issuer": "arn:aws:iam::${ACCOUNT_ID}:workload-identity-provider/con348"
+        }
+      }
+    }
+  ]
+}
