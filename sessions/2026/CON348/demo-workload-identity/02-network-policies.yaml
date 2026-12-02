@@ -1,0 +1,54 @@
+apiVersion: networking.k8s.aws/v1alpha1
+kind: ClusterNetworkPolicy
+metadata:
+  name: con348-allow-cluster-dns
+spec:
+  tier: Admin
+  priority: 10
+  subject:
+    namespaces:
+      matchLabels:
+        con348-demo: "true"
+  egress:
+    - name: allow-dns
+      action: Accept
+      to:
+        - networks: ["10.100.0.10/32"]
+      ports:
+        - portNumber: { protocol: UDP, port: 53 }
+        - portNumber: { protocol: TCP, port: 53 }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-all
+  namespace: workloads
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+apiVersion: networking.k8s.aws/v1alpha1
+kind: ApplicationNetworkPolicy
+metadata:
+  name: allow-sanctioned-egress
+  namespace: workloads
+spec:
+  podSelector:
+    matchExpressions:
+      - key: app
+        operator: In
+        values: ["analytics-worker", "analytics-worker-sandboxed"]
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - domainNames:
+            - "sts.amazonaws.com"
+            - "sts.${AWS_REGION}.amazonaws.com"
+            - "s3.${AWS_REGION}.amazonaws.com"
+            - "con348-analytics-config-${ACCOUNT_ID}.s3.${AWS_REGION}.amazonaws.com"
+      ports:
+        - { protocol: TCP, port: 443 }
+    - to:
+        - ipBlock: { cidr: 169.254.170.23/32 }
+      ports:
+        - { protocol: TCP, port: 80 }

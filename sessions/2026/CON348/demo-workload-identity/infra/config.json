@@ -1,0 +1,6 @@
+{
+  "pipeline": "analytics-worker",
+  "batchSize": 500,
+  "sink": "s3://con348-analytics-config-${ACCOUNT_ID}/output/",
+  "featureFlags": { "enrichment": true }
+}

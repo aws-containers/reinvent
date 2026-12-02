@@ -1,0 +1,63 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: sandbox, namespace: workloads }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-worker-sandboxed
+  namespace: workloads
+  labels: { app: analytics-worker-sandboxed, isolation: nitro-sandbox }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: analytics-worker-sandboxed }
+  template:
+    metadata:
+      labels: { app: analytics-worker-sandboxed, isolation: nitro-sandbox }
+    spec:
+      runtimeClassName: isolated-sandbox
+      serviceAccountName: sandbox
+      containers:
+        - name: worker
+          image: ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/con348-workloads:latest
+          command: ["sleep", "infinity"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits:   { cpu: "500m", memory: "512Mi" }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-worker-airgapped
+  namespace: workloads
+  labels: { app: analytics-worker-airgapped, isolation: nitro-sandbox-netisolated }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: analytics-worker-airgapped }
+  template:
+    metadata:
+      labels: { app: analytics-worker-airgapped, isolation: nitro-sandbox-netisolated }
+      annotations:
+        sandbox.amazonaws.com/network-isolated: "true"
+    spec:
+      runtimeClassName: isolated-sandbox
+      containers:
+        - name: worker
+          image: ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/con348-workloads:latest
+          command: ["sleep", "infinity"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: "100m", memory: "256Mi" }
+            limits:   { cpu: "500m", memory: "512Mi" }

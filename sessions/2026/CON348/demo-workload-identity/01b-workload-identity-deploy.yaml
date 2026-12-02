@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: app, namespace: workloads }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-worker
+  namespace: workloads
+  labels: { app: analytics-worker }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: analytics-worker } }
+  template:
+    metadata:
+      labels: { app: analytics-worker }
+    spec:
+      serviceAccountName: app
+      containers:
+        - name: worker
+          image: ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/con348-workloads:latest
+          command: ["sleep", "infinity"]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+            seccompProfile: { type: RuntimeDefault }
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: impostor, namespace: workloads }
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: impostor, namespace: workloads, labels: { app: impostor } }
+spec:
+  serviceAccountName: impostor
+  containers:
+    - name: cli
+      image: ${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/con348-workloads:latest
+      command: ["sleep", "infinity"]
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        allowPrivilegeEscalation: false
+        capabilities: { drop: ["ALL"] }
+        seccompProfile: { type: RuntimeDefault }

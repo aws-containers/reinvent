@@ -1,0 +1,80 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: workloads
+  labels:
+    con348-demo: "true"
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/enforce-version: latest
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: { name: con348-baseline }
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+          !has(c.securityContext) || !has(c.securityContext.privileged) ||
+          c.securityContext.privileged == false)
+      message: "Privileged containers are not allowed (CON348)."
+    - expression: >-
+        object.spec.containers.all(c,
+          c.image.startsWith('public.ecr.aws/') || c.image.contains('.dkr.ecr.'))
+      message: "Images must come from approved ECR registries (CON348)."
+    - expression: >-
+        object.spec.containers.all(c,
+          !c.image.contains('.dkr.ecr.') ||
+          c.image.startsWith('${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/con348-workloads'))
+      message: "Private ECR images must come from the signed con348-workloads repo (CON348 Act 4/5)."
+    - expression: "!has(object.spec.hostNetwork) || object.spec.hostNetwork == false"
+      message: "hostNetwork is not allowed (CON348)."
+    - expression: "!has(object.spec.hostPID) || object.spec.hostPID == false"
+      message: "hostPID is not allowed (CON348)."
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: { name: con348-baseline-binding }
+spec:
+  policyName: con348-baseline
+  validationActions: ["Deny"]
+  matchResources:
+    namespaceSelector:
+      matchLabels: { con348-demo: "true" }
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata: { name: con348-harden-defaults }
+spec:
+  failurePolicy: Fail
+  reinvocationPolicy: IfNeeded
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          [JSONPatch{op: "add", path: "/spec/securityContext",
+                     value: Object.spec.securityContext{runAsNonRoot: true,
+                       seccompProfile: Object.spec.securityContext.seccompProfile{type: "RuntimeDefault"}}}]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata: { name: con348-harden-defaults-binding }
+spec:
+  policyName: con348-harden-defaults
+  matchResources:
+    namespaceSelector:
+      matchLabels: { con348-demo: "true" }
