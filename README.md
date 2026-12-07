@@ -72,7 +72,7 @@ Discover how you can deploy and scale AI/ML workloads on Amazon EKS.
 - [CON303](sessions/2026/CON303) - Agentic developer experience with Amazon EKS
 - [CON304](sessions/2026/CON304) - Accelerate declarative resource management with Amazon EKS Capabilities
 - [CON311](sessions/2026/CON311) - Securing and observing Amazon EKS clusters
-- [CON312](sessions/2026/CON312) - Resolve Amazon ECS incidents faster with AWS DevOps Agent
+- [CON312](sessions/2026/CON312) - Resolve Amazon ECS incidents faster with AWS Ops Agent (formerly AWS DevOps Agent)
 - [CON314](sessions/2026/CON314) - Modernize and containerize legacy apps to Amazon ECS with AWS Transform
 - [CON315](sessions/2026/CON315) - Connect and secure service-to-service networking on Amazon ECS
 - [CON317](sessions/2026/CON317) - Productionize, secure, and scale agentic applications on Amazon ECS
