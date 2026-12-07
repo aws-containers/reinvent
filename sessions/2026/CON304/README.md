@@ -16,5 +16,4 @@
 - [AWS Containers public roadmap](https://github.com/aws/containers-roadmap)
 
 ## Session materials
-- Slides: _added after the event_
-- Code samples: _added by the speakers_
+- [Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/ccd3517b-74aa-4939-b161-40a889c3a5ec/en-US)
