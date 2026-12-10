@@ -19,5 +19,4 @@
 - [AWS Containers public roadmap](https://github.com/aws/containers-roadmap)
 
 ## Session materials
-- Slides: _added after the event_
-- Code samples: _added by the speakers_
+- Slides: [Download](./riv2026-con332.pdf)
